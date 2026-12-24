@@ -19,6 +19,7 @@ import { Route as InterviewPrepRouteImport } from './routes/interview-prep'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as ResumePrivacyRouteImport } from './routes/resume-privacy'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SkillGapRouteImport } from './routes/skill-gap'
@@ -76,6 +77,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResumePrivacyRoute = ResumePrivacyRouteImport.update({
   id: '/resume-privacy',
   path: '/resume-privacy',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof JobsRouteWithChildren
   '/login': typeof LoginRoute
   '/resources': typeof ResourcesRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/resume-privacy': typeof ResumePrivacyRoute
   '/signup': typeof SignupRoute
   '/skill-gap': typeof SkillGapRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/jobs': typeof JobsRouteWithChildren
   '/login': typeof LoginRoute
   '/resources': typeof ResourcesRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/resume-privacy': typeof ResumePrivacyRoute
   '/signup': typeof SignupRoute
   '/skill-gap': typeof SkillGapRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/jobs': typeof JobsRouteWithChildren
   '/login': typeof LoginRoute
   '/resources': typeof ResourcesRoute
+  '/resume-builder': typeof ResumeBuilderRoute
   '/resume-privacy': typeof ResumePrivacyRoute
   '/signup': typeof SignupRoute
   '/skill-gap': typeof SkillGapRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/login'
     | '/resources'
+    | '/resume-builder'
     | '/resume-privacy'
     | '/signup'
     | '/skill-gap'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/login'
     | '/resources'
+    | '/resume-builder'
     | '/resume-privacy'
     | '/signup'
     | '/skill-gap'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/login'
     | '/resources'
+    | '/resume-builder'
     | '/resume-privacy'
     | '/signup'
     | '/skill-gap'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   JobsRoute: typeof JobsRouteWithChildren
   LoginRoute: typeof LoginRoute
   ResourcesRoute: typeof ResourcesRoute
+  ResumeBuilderRoute: typeof ResumeBuilderRoute
   ResumePrivacyRoute: typeof ResumePrivacyRoute
   SignupRoute: typeof SignupRoute
   SkillGapRoute: typeof SkillGapRoute
@@ -309,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume-builder': {
+      id: '/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof ResumeBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resume-privacy': {
       id: '/resume-privacy'
       path: '/resume-privacy'
@@ -375,6 +395,7 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRouteWithChildren,
   LoginRoute: LoginRoute,
   ResourcesRoute: ResourcesRoute,
+  ResumeBuilderRoute: ResumeBuilderRoute,
   ResumePrivacyRoute: ResumePrivacyRoute,
   SignupRoute: SignupRoute,
   SkillGapRoute: SkillGapRoute,

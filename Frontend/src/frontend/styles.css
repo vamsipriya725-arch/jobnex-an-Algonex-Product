@@ -702,3 +702,24 @@
     transform: none;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume-print-sheet,
+  .resume-print-sheet * {
+    visibility: visible;
+  }
+  .resume-print-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+}
